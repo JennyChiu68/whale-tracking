@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeTrade,mergeTrades,clusterTrades,aggregateCandles,classifyFills} from '../docs/core.js';
+const raw=(extra={})=>({coin:'xyz:GOLD',time:100001,tid:1,px:'4000',sz:'20',side:'B',users:['0xbuyer','0xseller'],...extra});
+test('aggressor wallet follows direction; invalid trades rejected',()=>{assert.equal(normalizeTrade(raw()).wallet,'0xbuyer');assert.equal(normalizeTrade(raw({side:'A'})).wallet,'0xseller');for(const extra of [{px:'NaN'},{sz:'-1'},{side:'?'},{tid:null},{time:0}])assert.equal(normalizeTrade(raw(extra)),null);});
+test('REST and WebSocket duplicates count once; key includes time and symbol',()=>{const a=mergeTrades([],[raw(),raw(),raw({coin:'xyz:SILVER'}),raw({tid:1,time:110001})],'xyz:GOLD');assert.equal(a.length,2);assert.equal(mergeTrades(a,[raw()],'xyz:GOLD').length,2);});
+test('threshold uses same taker, side and fixed ten second bucket',()=>{const ts=mergeTrades([],[raw(),raw({tid:2,sz:'10',time:101001}),raw({tid:3,time:110001}),raw({tid:4,side:'A'})],'xyz:GOLD');const events=clusterTrades(ts,100000);assert.equal(events.length,1);assert.equal(events[0].notional,120000);assert.equal(events[0].count,2);assert.equal(events[0].price,4000);});
+test('unknown wallets never aggregate unrelated trades',()=>{const ts=mergeTrades([],[raw({users:[]}),raw({tid:2,users:[]})],'xyz:GOLD');assert.equal(clusterTrades(ts,100000).length,0);});
+test('OHLC aggregation preserves chronology, extremes, volume',()=>{const a=aggregateCandles([{t:120000,o:8,h:13,l:7,c:12,v:5},{t:60000,o:10,h:11,l:8,c:8,v:2}],5);assert.deepEqual(a,[{t:0,o:10,h:13,l:7,c:12,v:7}]);});
+test('opening/closing requires matched contract, trade id, and taker fill',()=>{const e={coin:'xyz:GOLD',trades:[{tid:1}]};assert.deepEqual(classifyFills([{coin:'xyz:GOLD',tid:1,crossed:false,dir:'Open Long'},{coin:'xyz:SILVER',tid:1,crossed:true,dir:'Open Long'},{coin:'xyz:GOLD',tid:1,crossed:true,dir:'Close Short',time:1,sz:'1',px:'4000'}],e),[{dir:'Close Short',time:1,size:'1',price:'4000'}]);});

@@ -1,0 +1,11 @@
+{
+  "name": "whale-tracking-gold",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check docs/action-verifier.js && node --check docs/app.js && node --check docs/core.js && node --check docs/event-model.js && node --check docs/execution-details.js && node --check docs/recent-history.js && node --check server.mjs"
+  }
+}
