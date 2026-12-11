@@ -278,7 +278,7 @@ async function selectEvent(id,pan,snapshot,group){
    <p class="execution-match" id="executionMatch"></p>
   </section>
   <div class="wallet-box"><span>成交地址</span><b class="wallet-address">${escape(event.wallet||'未提供地址')}</b>
-   ${event.wallet?`<div class="wallet-links"><a href="https://hypurrscan.io/address/${encodeURIComponent(event.wallet)}" target="_blank" rel="noopener">查看地址记录</a><button id="copyWallet">复制地址</button></div>`:''}
+   ${event.wallet?`<div class="wallet-links"><button id="copyWallet">复制地址</button></div>`:''}
   </div>`;
  $('actionSummary').textContent=actionDescriptions[label]?'该账户'+actionDescriptions[label]:'该账户主动'+(event.side==='B'?'买入':'卖出');
  $('positionChange').textContent='正在核对仓位变化…';

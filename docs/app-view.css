@@ -268,4 +268,4 @@ html[data-view="app"] {
 [data-view="app"] #detailContent { padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); }
 [data-view="app"] .detail-title > span { font-size: 18px; }
 [data-view="app"] .detail-grid { gap: 14px 12px; }
-[data-view="app"] .wallet-links :is(button, a) { display: inline-flex; min-height: 44px; align-items: center; }
+[data-view="app"] .wallet-links button { display: inline-flex; min-height: 44px; align-items: center; }
