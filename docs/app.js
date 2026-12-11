@@ -41,7 +41,7 @@ function renderCoverageDetails(){
   coverage.failed?'部分回查失败':
   coverage.capped?'接口返回有上限':'';
  $('backfillStatus').textContent=
-  `近 1 小时已加载 ${trades.length} 笔原始成交${state?` · ${state}`:''}。钱包历史回查成功 ${coverage.success} 个，失败 ${coverage.failed} 个。`;
+  `近 1 小时已加载 ${trades.length} 笔原始成交${state?` · ${state}`:''}。成交地址回查成功 ${coverage.success} 个，失败 ${coverage.failed} 个。`;
 }
 function proof(event){return verifier?.get(event);}
 function renderTabs(){
@@ -84,7 +84,7 @@ function scheduleUI(){if(pendingUI||stopped)return;pendingUI=true;requestAnimati
 function renderStats(){const s=observationTotals(events);$('eventCount').innerHTML=`${s.count} <small>个</small>`;$('buyTotal').textContent=money(s.buy,true);$('sellTotal').textContent=money(s.sell,true);$('delta').textContent=(s.difference>0?'+':'')+money(s.difference,true);$('flowStats').hidden=false;}
 function row(event,attribute='data-event'){
  return `<button class="event-row ${selected?.id===event.id?'selected':''}" ${attribute}="${escape(event.id)}">
-  <span class="event-symbol" aria-hidden="true">🐋</span>
+  <span class="event-symbol" aria-hidden="true">◆</span>
   <span class="event-summary">
    <b>${escape(event.displayLabel)}</b>
    <small>${eventRange(event)} · ${escape(short(event.wallet))}</small>
@@ -105,7 +105,7 @@ function renderFeed(){
  };
  const emptyText=other.length?'暂无已确认的仓位动作':
   historyCoverage.loading||eventsPending?'正在加载近期成交':'暂无达标成交';
- const markup=list.length?list.slice(0,FEED_LIMIT).map(e=>row(e)).join(''):`<div class="empty-state"><span class="empty-whale">🐋</span><b>${emptyText}</b><p>≥ ${money(threshold,true)}</p>${threshold>1000?'<button id="lowerThreshold">降低门槛</button>':''}</div>`;
+ const markup=list.length?list.slice(0,FEED_LIMIT).map(e=>row(e)).join(''):`<div class="empty-state"><b>${emptyText}</b><p>≥ ${money(threshold,true)}</p>${threshold>1000?'<button id="lowerThreshold">降低门槛</button>':''}</div>`;
  if(markup!==lastFeedMarkup){
   lastFeedMarkup=markup;
   const feed=$('eventList');
@@ -163,7 +163,7 @@ function renderMarkers(){
  const {shown,span,left,step}=geometry;
  const appView=isAppView();
  trackGroups=eventTrackGroups(visibleEvents(),{bars:shown,span,left,step,collisionPx:appView?52:42});
- layer.innerHTML=trackGroups.map((g,i)=>`<button class="whale-marker" style="left:${g.x}px;top:${appView?30:25}px" data-group="${i}" aria-label="${ASSETS[asset].name} ${time(g.start)} ${g.events.length}个大额事件 ${money(g.notional,true)}" title="${time(g.start)}${g.end>g.start?'–'+time(g.end):''} · ${g.events.length}个事件"><span class="whale-glyph" aria-hidden="true">🐋</span>${g.events.length>1?`<small>${g.events.length}</small>`:''}</button>`).join('');
+ layer.innerHTML=trackGroups.map((g,i)=>`<button class="whale-marker" style="left:${g.x}px;top:${appView?30:25}px" data-group="${i}" aria-label="${ASSETS[asset].name} ${time(g.start)} ${g.events.length}个大额事件 ${money(g.notional,true)}" title="${time(g.start)}${g.end>g.start?'–'+time(g.end):''} · ${g.events.length}个事件"><span class="whale-glyph" aria-hidden="true">◆</span>${g.events.length>1?`<small>${g.events.length}</small>`:''}</button>`).join('');
  for(const button of layer.querySelectorAll('button')){
   const group=trackGroups[+button.dataset.group];
   button.onmouseenter=button.onfocus=()=>{hoverKey=group.key;previewGroup(group);};
@@ -219,8 +219,8 @@ function renderExecution(event,data,done=false){
  const d=preferVerifiedExecution(fresh,proof(event)?.summary),opening=originalOpening(data.tracing,event,matchEventFills(data.fills,event)),label=d.action?(d.action.label.includes(' / ')?'组合操作':d.action.label):`主动${event.side==='B'?'买入':'卖出'}`;
  $('detailTitle').textContent=ASSETS[asset].name+' · '+label;
  $('actionSummary').textContent=d.action
-  ? '该钱包'+(actionDescriptions[d.action.label]||'执行了多种仓位动作')
-  : '该钱包主动'+(event.side==='B'?'买入':'卖出');
+  ? '该账户'+(actionDescriptions[d.action.label]||'执行了多种仓位动作')
+  : '该账户主动'+(event.side==='B'?'买入':'卖出');
  $('positionChange').textContent=d.action?.before!=null
   ? `${positionText(d.action.before)} → ${positionText(d.action.after)} 合约单位`
   : d.action?'本组成交包含：'+d.action.label:done?'仓位动作无法确认':'正在核对仓位变化…';
@@ -244,7 +244,7 @@ async function selectEvent(id,pan,snapshot,group){
  const eventDate=new Date(event.time).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'});
  $('detailContent').innerHTML=`
   ${group?'<button type="button" class="detail-back" id="backToGroup">‹ 返回这组事件</button>':''}
-  <div class="detail-title"><span aria-hidden="true">🐋</span><div>
+  <div class="detail-title"><span aria-hidden="true">◆</span><div>
    <h2 id="detailTitle">${ASSETS[asset].name} · ${escape(label)}</h2>
    <p>${eventDate} ${eventRange(event)} · UTC+8</p>
   </div></div>
@@ -256,7 +256,7 @@ async function selectEvent(id,pan,snapshot,group){
    <div><span>成交名义额</span><b>${money(event.notional)}</b></div>
    <div><span>成交均价</span><b>${number(event.price)} <small>USD</small></b></div>
   </div>
-  <div class="detail-context"><span>钱包 ${escape(short(event.wallet))}</span><span>${escape(event.coin)} · Hyperliquid</span></div>
+  <div class="detail-context"><span>成交地址 ${escape(short(event.wallet))}</span><span>${escape(event.coin)} · Hyperliquid</span></div>
   <button type="button" class="detail-chart-link" id="viewOnChart">在图上查看 <span aria-hidden="true">↗</span></button>
   <section class="detail-card" aria-labelledby="positionHeading">
    <header class="detail-card-heading">
@@ -277,10 +277,10 @@ async function selectEvent(id,pan,snapshot,group){
    </div>
    <p class="execution-match" id="executionMatch"></p>
   </section>
-  <div class="wallet-box"><span>成交钱包</span><b class="wallet-address">${escape(event.wallet||'未提供地址')}</b>
-   ${event.wallet?`<div class="wallet-links"><a href="https://hypurrscan.io/address/${encodeURIComponent(event.wallet)}" target="_blank" rel="noopener">浏览钱包 ↗</a><button id="copyWallet">复制地址</button></div>`:''}
+  <div class="wallet-box"><span>成交地址</span><b class="wallet-address">${escape(event.wallet||'未提供地址')}</b>
+   ${event.wallet?`<div class="wallet-links"><a href="https://hypurrscan.io/address/${encodeURIComponent(event.wallet)}" target="_blank" rel="noopener">查看地址记录</a><button id="copyWallet">复制地址</button></div>`:''}
   </div>`;
- $('actionSummary').textContent=actionDescriptions[label]?'该钱包'+actionDescriptions[label]:'该钱包主动'+(event.side==='B'?'买入':'卖出');
+ $('actionSummary').textContent=actionDescriptions[label]?'该账户'+actionDescriptions[label]:'该账户主动'+(event.side==='B'?'买入':'卖出');
  $('positionChange').textContent='正在核对仓位变化…';
  if(group)$('backToGroup').onclick=()=>showEventGroup(group,event.id);
  $('viewOnChart').onclick=()=>{

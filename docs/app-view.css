@@ -218,7 +218,7 @@ html[data-view="app"] {
   align-items: center;
 }
 [data-view="app"] .radar-heading { grid-area: 1 / 1; padding: 10px 12px; }
-[data-view="app"] .live-tag, [data-view="app"] .feed-caption { display: none; }
+[data-view="app"] .feed-caption { display: none; }
 [data-view="app"] .radar-controls { display: contents; }
 [data-view="app"] .radar-controls > div:first-child {
   grid-area: 1 / 2;
@@ -238,7 +238,7 @@ html[data-view="app"] {
   border-top: 1px solid var(--line);
 }
 [data-view="app"] .event-row { min-height: 62px; padding: 10px 12px; gap: 9px; }
-[data-view="app"] .event-symbol { font-size: 20px; }
+[data-view="app"] .event-symbol { font-size: 14px; }
 [data-view="app"] .event-summary b, [data-view="app"] .event-value { font-size: 14px; }
 [data-view="app"] .event-summary small, [data-view="app"] .event-value small { font-size: 10px; }
 [data-view="app"] .other-events { grid-area: 4 / 1 / auto / -1; min-height: 44px; }
@@ -266,6 +266,6 @@ html[data-view="app"] {
 }
 [data-view="app"] .detail-dialog .close-dialog { min-width: 44px; min-height: 44px; border-radius: 8px; }
 [data-view="app"] #detailContent { padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); }
-[data-view="app"] .detail-title > span { font-size: 28px; }
+[data-view="app"] .detail-title > span { font-size: 18px; }
 [data-view="app"] .detail-grid { gap: 14px 12px; }
 [data-view="app"] .wallet-links :is(button, a) { display: inline-flex; min-height: 44px; align-items: center; }
