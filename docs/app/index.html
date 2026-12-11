@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="金十行情 App 品种详情页的钻石 VIP「大额成交追踪」功能演示。">
+  <title>金十行情 App · 大额成交追踪</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="native.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="native-header">
+      <div class="native-brand"><span class="app-logo" aria-hidden="true"></span>金十数据 <span class="demo-tag">演示</span></div>
+      <div class="instrument-bar">
+        <button type="button" class="glass-button native-back" id="backAssets" aria-label="返回品种列表"><span class="icon-back" aria-hidden="true"></span></button>
+        <div class="instrument-identity">
+          <div class="instrument-line">
+            <button class="instrument-picker" id="openAssets" type="button" aria-haspopup="dialog" aria-controls="assetDialog">
+              <span class="instrument-title" id="assetName">现货黄金 <small>XAUUSD</small></span><span class="native-caret" aria-hidden="true"></span>
+            </button>
+            <button class="member-button" id="openVip" type="button" aria-haspopup="dialog" aria-label="切换会员演示身份">PRO</button>
+          </div>
+          <div class="instrument-subline">
+            <span id="quoteTime" class="quote-time">等待行情</span>
+            <span id="compactQuote" class="compact-quote">—</span>
+            <button type="button" class="quote-badge" id="quoteSource" aria-haspopup="dialog">永续演示</button>
+          </div>
+        </div>
+        <div class="glass-button instrument-actions">
+          <button type="button" id="searchAssets" aria-label="搜索品种"><span class="icon-search" aria-hidden="true"></span></button>
+          <button type="button" id="copyPage" aria-label="分享预览"><span class="icon-share" aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <nav class="native-tabs horizontal-strip" aria-label="行情栏目">
+        <button type="button" id="showChartTab" aria-current="page">图表</button>
+        <button type="button" data-native-tool="快讯">快讯</button>
+        <button type="button" data-native-tool="头条">头条</button>
+        <button type="button" class="pro-tab" data-scroll-target="proIndicators">盯盘神器</button>
+        <button type="button" data-scroll-target="fundTrend">资金流向</button>
+        <button type="button" data-native-tool="异动雷达">异动雷达</button>
+        <button type="button" data-native-tool="枢轴点">枢轴点</button>
+      </nav>
+    </header>
+
+    <section class="native-quote" id="nativeQuote" aria-label="品种报价">
+      <div class="quote-row">
+        <div class="price-block">
+          <strong id="price">—</strong>
+          <div id="change" class="quote-change">—</div>
+        </div>
+        <dl class="quote-meta">
+          <div><dt>最高</dt><dd id="high">—</dd></div>
+          <div><dt>24h 前</dt><dd id="prevPrice">—</dd></div>
+          <div><dt>最低</dt><dd id="low">—</dd></div>
+          <div><dt>今开</dt><dd id="openPrice">—</dd></div>
+          <div><dt>买入</dt><dd id="bidPrice">—</dd></div>
+          <div><dt>卖出</dt><dd id="askPrice">—</dd></div>
+        </dl>
+      </div>
+      <button type="button" class="quote-expand" id="expandQuote" aria-label="展开报价说明" aria-expanded="false" aria-controls="quoteExtras"><span class="chevron" aria-hidden="true"></span></button>
+      <div class="quote-extras" id="quoteExtras" hidden><span id="connection" class="connection"><i></i>正在连接</span><span>24h 成交额 <b id="volume">—</b></span><span id="clock">北京时间</span></div>
+      <div class="related-quotes" id="relatedQuotes" aria-label="截图中的关联品种报价">
+        <span>国际金CFD <b>3731.60 −0.38%</b></span><span>黄金T+D <b>789.50 −2.70%</b></span>
+      </div>
+    </section>
+
+    <section class="chart-section" aria-label="行情图表">
+      <div class="chart-toolbar">
+        <div class="timeframes horizontal-strip" id="timeframes" role="group" aria-label="行情周期">
+          <button type="button" data-period="line" aria-pressed="false">分时</button>
+          <button type="button" data-period="1" aria-pressed="false">1分</button>
+          <button type="button" data-period="5" aria-pressed="false">5分</button>
+          <button type="button" data-period="60" class="active" aria-pressed="true">1小时</button>
+          <button type="button" data-period="1440" aria-pressed="false">日K</button>
+          <button type="button" data-period="30" aria-pressed="false">30分</button>
+          <button type="button" data-period="240" aria-pressed="false">4小时</button>
+          <button type="button" data-period="15" aria-pressed="false">15分</button>
+        </div>
+        <div class="chart-tools">
+          <button type="button" data-native-tool="画线" aria-label="画线"><span class="icon-pencil" aria-hidden="true"></span></button>
+          <button type="button" id="chartLayout" aria-label="展开图表"><span class="icon-grid" aria-hidden="true"></span></button>
+          <button type="button" id="chartSettings" aria-label="指标设置" aria-haspopup="dialog"><span class="icon-settings" aria-hidden="true">◇</span></button>
+        </div>
+      </div>
+      <div class="main-indicators">
+        <div class="horizontal-strip indicator-options" role="group" aria-label="主图指标">
+          <button type="button" data-main-indicator="ma" aria-pressed="false">MA</button>
+          <button type="button" data-main-indicator="boll" aria-pressed="false">BOLL</button>
+          <button type="button" data-native-tool="神奇九转">神奇九转</button>
+          <span class="indicator-separator" aria-hidden="true"></span>
+          <button type="button" data-native-tool="聪明钱"><span class="pro-gem" aria-hidden="true">◆</span> 聪明钱</button>
+          <button type="button" data-native-tool="主力潮">主力潮</button>
+          <button type="button" data-native-tool="银弹">银弹</button>
+          <button type="button" data-native-tool="三维背离">三维背离</button>
+          <button type="button" data-native-tool="假突破雷达">假突破雷达</button>
+        </div>
+        <button type="button" id="moreIndicators" class="more-indicators" aria-haspopup="dialog" aria-label="更多主图指标"><span class="chevron" aria-hidden="true"></span></button>
+      </div>
+      <div class="chart" id="chart" tabindex="-1" aria-label="主图、副图和成交时间轴">
+        <canvas id="candles" aria-label="实时价格与技术指标"></canvas>
+        <span class="chart-watermark" aria-hidden="true">金十数据</span>
+        <small class="chart-source" id="coinLabel">xyz:GOLD · 永续演示</small>
+        <div class="event-rail" aria-label="大额成交时间层">
+          <div class="whale-layer" id="whaleLayer"></div>
+        </div>
+        <button type="button" id="resetChart" class="chart-reset" aria-label="回到最新行情" title="回到最新行情">↦</button>
+        <div class="event-preview" id="eventPreview" hidden></div>
+        <div class="chart-loading" id="chartLoading" role="status"><span class="loading-ring" aria-hidden="true"></span><b>正在加载行情</b></div>
+        <div class="crosshair" id="crosshair" hidden></div>
+      </div>
+      <div class="chart-bottom horizontal-strip" role="group" aria-label="副图指标和付费工具">
+        <button type="button" data-native-tool="资金炸弹"><span class="pro-gem" aria-hidden="true">◆</span> 资金炸弹</button>
+        <button type="button" data-scroll-target="orderbook">挂单</button>
+        <button type="button" data-native-tool="期现价差">期现价差</button>
+        <button type="button" data-scroll-target="confluence">指标仪表盘</button>
+        <button type="button" id="trackDisclosure" class="marker-tool" aria-haspopup="dialog" aria-controls="trackDialog"><span class="pro-gem" aria-hidden="true">◆</span> 大额成交</button>
+        <span class="indicator-separator" aria-hidden="true"></span>
+        <button type="button" data-sub-indicator="volume" aria-pressed="false">成交量</button>
+        <button type="button" data-sub-indicator="macd" aria-pressed="false">MACD</button>
+        <button type="button" data-sub-indicator="kdj" aria-pressed="false">KDJ</button>
+        <button type="button" data-sub-indicator="rsi" aria-pressed="false">RSI</button>
+      </div>
+    </section>
+
+    <div id="snapshotPanels">
+      <section class="pro-section" id="proIndicators" aria-labelledby="proIndicatorsHeading">
+        <div class="pro-heading"><h2 id="proIndicatorsHeading">PRO指标</h2><span>截图参考</span></div>
+        <div class="pro-panels">
+          <article class="opportunity-panel">
+            <h3>机会警报 <button type="button" class="pro-help" data-native-tool="机会警报" aria-label="机会警报说明">?</button></h3>
+            <div class="opportunity-gauge" aria-label="截图参考，机会警报 20 平淡"><div class="gauge-arc"></div><span class="gauge-tick tick-left">0</span><span class="gauge-tick tick-top">50</span><span class="gauge-tick tick-right">100</span><strong>20</strong><b>平淡</b></div>
+          </article>
+          <article class="fund-panel" id="fundTrend">
+            <h3>资金趋势 <button type="button" class="pro-help" data-native-tool="资金趋势" aria-label="资金趋势说明">?</button></h3>
+            <canvas id="fundCanvas" aria-label="资金趋势，截图中的形态示意"></canvas>
+            <div class="fund-legend"><span>多单挂单</span><span>空单挂单</span><span>成交资金量</span></div>
+          </article>
+        </div>
+        <article class="confluence" id="confluence">
+          <div class="report-heading"><h3>指标共振 <button type="button" class="pro-help" data-native-tool="指标共振" aria-label="指标共振说明">?</button></h3><div class="report-tabs horizontal-strip"><span class="active">15分</span><button type="button" data-native-tool="指标共振 · 1小时">1小时</button><button type="button" data-native-tool="指标共振 · 4小时">4小时</button><button type="button" data-native-tool="指标共振 · 1日">1日</button></div></div>
+          <p class="snapshot-time">截图时间 12-11 16:16</p>
+          <div class="confluence-bars" id="confluenceBars" aria-label="截图参考的指标共振"></div>
+          <div class="strength-scale"><span>弱</span><i></i><span>强</span></div>
+        </article>
+      </section>
+
+      <section class="orderbook" id="orderbook" aria-labelledby="orderbookHeading">
+        <div class="report-heading"><h2 id="orderbookHeading">Orderbook</h2><span class="snapshot-label">截图参考</span></div>
+        <div class="orderbook-tabs horizontal-strip"><span class="active">DOM关键点位</span><button type="button" data-native-tool="TA进出场">TA进出场</button><button type="button" data-native-tool="PR突破点">PR突破点</button><button type="button" data-native-tool="80反转点">80反转点</button></div>
+        <p class="snapshot-time">截图时间 12-11 16:00</p>
+        <canvas id="orderbookCanvas" aria-label="DOM 关键点位，截图中的形态示意"></canvas>
+      </section>
+
+      <section class="market-reports" id="marketReports" aria-labelledby="reportsHeading">
+        <h2 id="reportsHeading">市场报告</h2>
+        <article class="market-report">
+          <h3><span class="report-chevron" aria-hidden="true"></span> 投机情绪</h3>
+          <div class="snapshot-time report-time"><span>截图时间 12-11 16:10</span><span><i class="long-swatch"></i> 买入 <i class="short-swatch"></i> 卖出</span></div>
+          <div class="sentiment-grid" id="sentimentGrid"></div>
+        </article>
+        <article class="market-report">
+          <div class="report-heading"><h3><span class="report-chevron" aria-hidden="true"></span> 黄金ETF持仓报告</h3><button type="button" data-native-tool="黄金ETF持仓报告">查看更多 ›</button></div>
+          <div class="etf-figure"><div><span>当前总持仓</span><strong>1034.433 <small>吨黄金</small></strong></div><div><span>2026-12-09</span><span>黄金ETF总持仓变化 · 示意</span></div></div>
+          <canvas id="etfCanvas" class="etf-chart" aria-label="黄金 ETF 总持仓变化，截图布局示意"></canvas>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="native-footer" aria-label="行情快捷操作">
+    <div class="market-tape horizontal-strip" aria-label="截图中的指数参考值"><span>道琼斯指数 <b>−3.13%</b></span><span>标普500 <b>−2.91%</b></span><span>上证综指 <b>−0.65%</b></span><button type="button" id="backTop" aria-label="回到页面顶部"><span class="chevron" aria-hidden="true"></span></button></div>
+    <div class="native-actions"><div class="sentiment-split" aria-label="截图参考，多空比例"><b>↑50.48%</b><b>49.52%↓</b></div><div class="quick-actions"><button type="button" data-native-tool="评论"><span class="quick-symbol" aria-hidden="true">▤</span>评论</button><button type="button" data-native-tool="预警"><span class="quick-symbol" aria-hidden="true">♧</span>预警</button><button type="button" id="watchlist"><span class="quick-symbol" aria-hidden="true">⊖</span><span id="watchlistLabel">删自选</span></button><button type="button" data-native-tool="浮窗"><span class="quick-symbol" aria-hidden="true">↗</span>浮窗</button></div></div>
+  </footer>
+
+  <dialog id="trackDialog" class="sheet" aria-labelledby="trackDialogHeading">
+    <div class="dialog-heading"><b id="trackDialogHeading">大额成交追踪</b><button type="button" class="close-dialog" aria-label="关闭大额成交列表">×</button></div>
+    <div class="tracker-options" id="coverageRow">
+      <button class="coverage-button" id="recentTradesInfo" type="button" aria-haspopup="dialog">近期成交 <span class="coverage-info" aria-hidden="true">i</span></button>
+      <label class="marker-switch"><input type="checkbox" id="whaleToggle" checked> 图上标记</label>
+    </div>
+    <div class="locked-panel" id="vipLocked" hidden>
+      <p>钻石 VIP 可在图上查看大额成交标记、仓位动作和成交明细。</p>
+      <button class="primary-button" id="previewVip" type="button">体验钻石 VIP</button>
+    </div>
+    <div id="vipContent">
+      <div class="radar-controls">
+        <div class="filter-tabs" id="filters" role="group" aria-label="筛选成交方向">
+          <button type="button" class="active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="B" aria-pressed="false">主动买入</button>
+          <button type="button" data-filter="A" aria-pressed="false">主动卖出</button>
+        </div>
+        <label class="threshold-control">
+          <span class="visually-hidden">大额成交门槛</span>
+          <select id="threshold">
+            <option value="1000">≥ $1 千</option><option value="10000" selected>≥ $1 万</option><option value="50000">≥ $5 万</option><option value="100000">≥ $10 万</option><option value="1000000">≥ $100 万</option>
+          </select>
+        </label>
+      </div>
+      <div class="feed-caption"><span>仓位动作 / 时间</span><span>成交名义额</span></div>
+      <div id="eventList" class="event-list" aria-label="近期大额成交"><div class="empty-state">正在加载近期成交</div></div>
+      <button type="button" id="expandEvents" class="more-button" aria-expanded="false" aria-controls="eventList" hidden></button>
+      <button type="button" id="otherEvents" class="more-button" aria-haspopup="dialog" hidden>其他成交</button>
+      <div class="statistics">
+        <button type="button" id="appStatsToggle" class="stats-toggle" aria-expanded="false" aria-controls="flowStats">成交统计 <span id="statsScope" class="stats-scope" hidden>当前门槛 · 全部方向</span><span class="chevron" aria-hidden="true"></span></button>
+        <div class="flow-stats" id="flowStats" hidden>
+          <div><span>大额事件</span><strong id="eventCount">—</strong></div>
+          <div><span>主动成交差 <button type="button" class="help" id="deltaHelp" aria-label="主动成交差的口径">i</button></span><strong id="delta">—</strong></div>
+          <div><span>主动买入额</span><strong id="buyTotal">—</strong></div>
+          <div><span>主动卖出额</span><strong id="sellTotal">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="detailDialog" class="sheet detail-dialog" aria-label="成交详情">
+    <div class="dialog-heading"><b>成交详情</b><button type="button" class="close-dialog" aria-label="关闭成交详情">×</button></div>
+    <div id="detailContent" class="sheet-content"></div>
+  </dialog>
+
+  <dialog id="assetDialog" class="sheet" aria-labelledby="assetDialogHeading">
+    <div class="dialog-heading"><b id="assetDialogHeading">切换品种</b><button type="button" class="close-dialog" aria-label="关闭品种选择">×</button></div>
+    <div class="asset-search"><input type="search" id="assetSearch" aria-label="搜索品种" placeholder="搜索名称或代码"></div>
+    <div class="sheet-content asset-list" id="assets"></div>
+  </dialog>
+
+  <dialog id="indicatorDialog" class="sheet" aria-labelledby="indicatorDialogHeading">
+    <div class="dialog-heading"><b id="indicatorDialogHeading">更多指标</b><button type="button" class="close-dialog" aria-label="关闭指标面板">×</button></div>
+    <div class="sheet-content indicator-sheet">
+      <h3>主图指标</h3>
+      <div class="indicator-choices" role="group" aria-label="选择主图指标">
+        <button type="button" data-main-indicator="ma" aria-pressed="false">MA 均线</button>
+        <button type="button" data-main-indicator="boll" aria-pressed="false">BOLL 布林线</button>
+        <button type="button" data-main-indicator="off" aria-pressed="true">关闭主图指标</button>
+      </div>
+      <h3>现有付费工具 <small>入口位置示意</small></h3>
+      <ul class="existing-tools">
+        <li>◆ 聪明钱</li>
+        <li>◆ 银弹</li>
+        <li>◆ 筹码峰</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog id="vipDialog" class="sheet" aria-labelledby="vipDialogHeading">
+    <div class="dialog-heading"><b id="vipDialogHeading">钻石 VIP 权益演示</b><button type="button" class="close-dialog" aria-label="关闭会员演示">×</button></div>
+    <div class="sheet-content membership">
+      <p>切换身份，查看行情页的两种状态。</p>
+      <button type="button" class="role-option" data-role="vip" aria-pressed="true"><b>钻石 VIP</b><span>图表标记、成交和仓位详情</span></button>
+      <button type="button" class="role-option" data-role="guest" aria-pressed="false"><b>普通用户</b><span>行情图表、会员权益入口</span></button>
+    </div>
+  </dialog>
+
+  <dialog id="methodDialog" class="sheet" aria-labelledby="methodHeading">
+    <div class="dialog-heading"><b id="methodHeading">数据说明</b><button type="button" class="close-dialog" aria-label="关闭数据说明">×</button></div>
+    <div class="sheet-content method-grid">
+      <article><b>数据来源</b><p>品种标题按金十行情页展示。演示报价、K 线和成交均来自 Hyperliquid 上 trade[XYZ] 的大宗商品永续合约。关联报价、PRO 指标、Orderbook、市场报告和底部比例使用 12 月 11 日的截图参考。</p></article>
+      <article><b>近期成交</b><p>展示近 1 小时内已加载的真实成交。同合约、同主动成交地址和方向按固定 10 秒区间合并，名义额为逐笔成交价乘以数量后相加。</p><p id="loadedRange"></p><p id="backfillStatus"></p></article>
+      <article><b>成交口径</b><p>仓位动作取自匹配的成交明细。当前仓位为查询时快照。主动成交差为主动买入额减主动卖出额，反映当前已加载的成交。</p></article>
+    </div>
+  </dialog>
+
+  <dialog id="nativeToolDialog" class="sheet" aria-labelledby="nativeToolHeading">
+    <div class="dialog-heading"><b id="nativeToolHeading">行情工具</b><button type="button" class="close-dialog" aria-label="关闭行情工具说明">×</button></div>
+    <div class="sheet-content native-tool-info"><p id="nativeToolCopy">原行情页入口示意。</p></div>
+  </dialog>
+  <div id="pageNotice" class="page-notice" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
